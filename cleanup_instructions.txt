@@ -1,0 +1,36 @@
+Cleaning up irrelevant temporary files from the debugging session. Only the core implementation files should remain.
+
+## Core Files That Must Stay:
+
+1. `attendance_system/db.py` - Database schema + all functions
+2. `attendance_system/app.py` - Flask routes (with fixed /health route)
+3. `attendance_system/templates/users.html` - User interface with role dropdown and leave buttons
+
+## Files to Remove (Temporary/Test Files):
+
+- `test_role.py`, `test_schema.py`, `SCHEMA_test.py`
+- `fix_test.sql`, `fix.sql`, `schema_check.txt`
+- `IMPLEMENTATION_SUMMARY.md`, `SOLUTION_SUMMARY.md`
+- `check_*.py`, `verify_*.py`, `read_*.py`, `analyze.py` files
+- `c:\test_*.txt`, `c:\syntax_*.txt`, `c:\fix_*.txt`, `c:\error_output.txt`
+- `c:\run_py.cmd`, `c:\cleanup_guide.txt`, etc.
+
+## How to Clean Up:
+
+Run this command to remove all temporary test files:
+```bash
+cd C:\Users\Lenovo\OneDrive\Desktop\attendance_system
+del /f /q test_*.py schema_check.txt fix_*.sql IMPLEMENTATION_SUMMARY.md SOLUTION_SUMMARY.md check_*.py verify_*.py read_*.py analyze.py c:\test_*.txt c:\syntax_*.txt c:\fix_*.txt c:\error_output.txt c:\run_py.cmd 2>nul
+```
+
+Or individually delete each file.
+
+## After Cleanup, The System Should:
+
+1. Run successfully with `python run.py`
+2. Have the Teacher/Student role option in the Add User form
+3. Allow marking/unmarking teacher leaves
+4. Show Present/Leave/Absent status correctly
+5. Export CSV with proper status information
+
+Would you like me to proceed with cleaning up the temporary files?

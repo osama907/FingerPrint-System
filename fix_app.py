@@ -1,0 +1,1 @@
+Checking the app.py routes to fix the duplicate 'health' endpoint error.

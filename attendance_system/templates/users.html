@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Users</h2>
+<div class="card mb-4">
+  <div class="card-header"><strong>Add User to K70</strong></div>
+  <div class="card-body">
+    {% if not device_connected %}
+      <div class="alert alert-warning">
+        Connect a device first from the <a href="{{ url_for('devices') }}">Devices page</a>.
+      </div>
+    {% endif %}
+    <form class="row g-3" method="post" action="{{ url_for('add_user') }}">
+      <div class="col-md-3">
+        <label class="form-label" for="device_user_id">Numeric User ID</label>
+        <input class="form-control" id="device_user_id" name="device_user_id" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label" for="name">Employee/Student Name</label>
+        <input class="form-control" id="name" name="name" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Role</label>
+        <select class="form-control" name="role">
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+        </select>
+      </div>
+      <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-primary w-100" type="submit" {% if not device_connected %}disabled{% endif %}>Add User</button>
+      </div>
+    </form>
+    <p class="text-muted mt-3 mb-0">
+      After adding, open <strong>User Management</strong> on the K70 and enroll the fingerprint
+      for this user. The application receives attendance after the fingerprint is scanned.
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>User ID</th><th>Name</th><th>Card</th><th>Role</th><th>Updated</th></tr></thead>
+      <tbody>
+      {% for user in users %}
+        <tr><td>{{ user.device_user_id }}</td><td>{{ user.name }}</td><td>{{ user.card or "-" }}</td><td>{{ user.role or 'student' }}</td><td>{{ user.updated_at }}</td></tr>
+      {% else %}
+        <tr><td colspan="5" class="text-center text-muted">No users. Sync the device or add a user.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

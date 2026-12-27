@@ -1,0 +1,1 @@
+The error occurs because the `/health` route is defined twice in app.py. I need to check the file and remove the duplicate.

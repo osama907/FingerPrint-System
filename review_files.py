@@ -1,0 +1,1 @@
+Let me check the current state of the key files and update them to ensure the teacher/student option is properly implemented.

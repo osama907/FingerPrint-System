@@ -1,0 +1,5 @@
+The inspect.py file is causing a SyntaxError when running python run.py. This file was created during my debugging session and needs to be removed so the system can run properly.
+
+The error occurs because Python is importing inspect.py from the attendance_system directory instead of the standard library inspect module.
+
+To fix this, I need to delete the inspect.py file from the attendance_system directory.

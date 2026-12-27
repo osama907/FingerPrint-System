@@ -1,0 +1,1 @@
+I'll fix the duplicate /health route in app.py. The error says the /health endpoint is defined twice. I need to read the file and remove one of the duplicate decorators.

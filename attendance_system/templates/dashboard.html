@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h2>Dashboard</h2>
+    <p class="text-muted mb-0">
+      {% if active_device %}
+        Device: {{ active_device.ip }}:{{ active_device.port }}
+        {% if device_connected %}
+          <span class="badge bg-success">Connected</span>
+        {% else %}
+          <span class="badge bg-danger">Not connected</span>
+        {% endif %}
+      {% else %}
+        No device added
+      {% endif %}
+    </p>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-primary" href="{{ url_for('devices') }}">Manage Device</a>
+    <form method="post" action="{{ url_for('sync') }}">
+      <button class="btn btn-primary" type="submit" {% if not device_connected %}disabled{% endif %}>Sync Now</button>
+    </form>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Users</h6><h3>{{ stats.users }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Present Today</h6><h3>{{ stats.today_present }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Logs Today</h6><h3>{{ stats.today_logs }}</h3></div></div></div>
+  <div class="col-md-3"><div class="card"><div class="card-body"><h6>Present Days This Month</h6><h3>{{ stats.month_present }}</h3></div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><strong>Latest Fingerprint Logs</strong></div>
+  <div class="table-responsive">
+    <table class="table table-striped mb-0">
+      <thead><tr><th>Time</th><th>User ID</th><th>Name</th><th>Event</th></tr></thead>
+      <tbody>
+      {% for row in logs %}
+        <tr>
+          <td>{{ row.timestamp }}</td>
+          <td>{{ row.device_user_id }}</td>
+          <td>{{ row.name }}</td>
+          <td>{{ row.event_type }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="text-center text-muted">No attendance logs yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

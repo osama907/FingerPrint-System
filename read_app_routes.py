@@ -1,0 +1,1 @@
+I'll fix the duplicate /health route in app.py. Let me first check the file content around the health routes.

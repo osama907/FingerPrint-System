@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4">Device Connection</h2>
+
+{% if active_device %}
+<div class="card mb-4">
+  <div class="card-header"><strong>Current Device</strong></div>
+  <div class="card-body d-flex justify-content-between align-items-center">
+    <div>
+      <h5>{{ active_device.name }}</h5>
+      <p class="mb-0">{{ active_device.ip }}:{{ active_device.port }}</p>
+      {% if device_connected %}
+        <span class="badge bg-success">Connected</span>
+      {% else %}
+        <span class="badge bg-danger">Not connected</span>
+      {% endif %}
+    </div>
+    <form method="post" action="{{ url_for('test_device') }}">
+      <button class="btn btn-primary" type="submit">Connect Device</button>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-header"><strong>Scan Local Network</strong></div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('scan_devices') }}" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="scan_network">IP Range / CIDR</label>
+        <input class="form-control" id="scan_network" name="network" value="{{ scan_network or '192.168.1.0/24' }}" placeholder="192.168.1.0/24">
+      </div>
+      <div class="col-md-2">
+        <label class="form-label" for="scan_port">Port</label>
+        <input class="form-control" id="scan_port" name="port" value="{{ scan_port or 4370 }}" required>
+      </div>
+      <div class="col-md-6 d-flex align-items-end">
+        <button class="btn btn-outline-primary" type="submit">Scan for Devices</button>
+      </div>
+    </form>
+    <p class="text-muted mt-3 mb-0">
+      Use <code>192.168.1.0/24</code> for the K70's previous network.
+      The PC must have a route to that network.
+    </p>
+  </div>
+</div>
+
+{% if found_devices %}
+<div class="card mb-4">
+  <div class="card-header"><strong>Discovered Devices</strong></div>
+  <div class="card-body">
+    {% for ip in found_devices %}
+    <form method="post" action="{{ url_for('add_device') }}" class="row g-2 mb-2">
+      <input type="hidden" name="ip" value="{{ ip }}">
+      <div class="col-md-3"><input class="form-control" name="name" value="K70" aria-label="Device name"></div>
+      <div class="col-md-2"><input class="form-control" name="port" value="{{ scan_port or 4370 }}" aria-label="Port"></div>
+      <div class="col-md-3"><input class="form-control" name="password" value="0" aria-label="Device password"></div>
+      <div class="col-md-4"><button class="btn btn-success w-100" type="submit">Connect & Add {{ ip }}</button></div>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="card">
+  <div class="card-header"><strong>Add Device Manually</strong></div>
+  <div class="card-body">
+    <form method="post" action="{{ url_for('add_device') }}" class="row g-3">
+      <div class="col-md-3"><label class="form-label" for="manual_name">Name</label><input class="form-control" id="manual_name" name="name" value="K70"></div>
+      <div class="col-md-3"><label class="form-label" for="manual_ip">IP Address</label><input class="form-control" id="manual_ip" name="ip" required></div>
+      <div class="col-md-2"><label class="form-label" for="manual_port">Port</label><input class="form-control" id="manual_port" name="port" value="4370"></div>
+      <div class="col-md-2"><label class="form-label" for="manual_password">Password</label><input class="form-control" id="manual_password" name="password" value="0"></div>
+      <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Connect & Add</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1 @@
+Let me check the app.py file to understand the duplicate route issue:

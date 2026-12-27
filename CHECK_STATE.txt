@@ -1,0 +1,1 @@
+Checking current state of users.html and db.py to ensure teacher/student option is properly implemented.

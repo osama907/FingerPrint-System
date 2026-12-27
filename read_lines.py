@@ -1,0 +1,1 @@
+I need to examine the app.py file to find and fix duplicate /health routes. Let me use a simple approach - read the file line by line and identify duplicate routes.

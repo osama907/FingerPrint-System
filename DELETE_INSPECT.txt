@@ -1,0 +1,22 @@
+The inspect.py file is causing a SyntaxError when running the system. This file was created during my debugging session and needs to be removed.
+
+To fix this, please run this command in your cmd/PowerShell:
+
+```bash
+cd C:\Users\Lenovo\OneDrive\Desktop\attendance_system
+del /f /q inspect.py
+```
+
+Or using PowerShell:
+```bash
+Remove-Item -Path "C:\Users\Lenovo\OneDrive\Desktop\attendance_system\inspect.py" -Force
+```
+
+After deleting inspect.py, run:
+```bash
+python run.py
+```
+
+The system should now start successfully.
+
+The inspect.py file was created during my debugging session and is interfering with Python's import system. It's not part of the actual attendance system implementation.
